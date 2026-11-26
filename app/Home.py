@@ -32,7 +32,7 @@ st.set_page_config(
 with st.sidebar:
     st.title("⚙️ Settings")
     st.divider()
-    if st.button("🔄 Fetch latest AQI data", use_container_width=True):
+    if st.button("🔄 Fetch latest AQI data", width="stretch"):
         with st.spinner("Fetching from Open-Meteo…"):
             result = run_collection(past_days=7)
         ok = len(result["cities_success"])
@@ -158,7 +158,7 @@ fig.update_layout(
     paper_bgcolor="rgba(0,0,0,0)",
     font_color="#FAFAFA",
 )
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 # ── Pollutant breakdown ─────────────────────────────────────────────
 pollutant_map = {
@@ -196,7 +196,7 @@ if available:
         paper_bgcolor="rgba(0,0,0,0)",
         font_color="#FAFAFA",
     )
-    st.plotly_chart(fig_p, use_container_width=True)
+    st.plotly_chart(fig_p, width="stretch")
 
 # ── Data table ───────────────────────────────────────────────────────
 st.markdown("---")
@@ -205,6 +205,6 @@ with st.expander(f"📋 View raw data for {selected_city}"):
     table = city_data[show_cols].copy()
     table["date"] = table["date"].dt.strftime("%Y-%m-%d")
     table = table.rename(columns={"us_aqi_mean": "AQI", **available})
-    st.dataframe(table, hide_index=True, use_container_width=True)
+    st.dataframe(table, hide_index=True, width="stretch")
 
 

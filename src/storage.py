@@ -138,7 +138,8 @@ class StorageManager:
             p = self._local_path(k)
             return p.read_bytes() if p.is_file() else None
         if self._bucket_client is None:
-            return None
+            p = self._local_path(k)
+            return p.read_bytes() if p.is_file() else None
         try:
             resp = self._bucket_client.download(k)
             if isinstance(resp, bytes):
@@ -147,11 +148,14 @@ class StorageManager:
                 return resp.read()
             return bytes(resp)
         except Exception:
-            return None
+            p = self._local_path(k)
+            return p.read_bytes() if p.is_file() else None
 
     def _upload(self, key: str, data: bytes, content_type: str) -> None:
         if self._bucket_client is None:
-            raise RuntimeError(self.connection_error or "Supabase Storage not connected.")
+            logger.warning("Supabase storage not connected (%s). Saving locally.", self.connection_error)
+            self._local_path(key).write_bytes(data)
+            return
         opts = {"content-type": content_type, "upsert": "true"}
         try:
             self._bucket_client.upload(key, data, file_options=opts)
@@ -160,7 +164,8 @@ class StorageManager:
             if "Duplicate" in msg or "already exists" in msg.lower():
                 self._bucket_client.update(key, data, file_options=opts)
             else:
-                raise RuntimeError(f"Upload failed for '{key}': {exc}") from exc
+                logger.warning("Supabase upload failed (%s). Saving locally.", exc)
+                self._local_path(key).write_bytes(data)
 
     def upload_file(self, key: str, local_path: Path) -> None:
         p = Path(local_path)
