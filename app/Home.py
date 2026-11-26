@@ -44,10 +44,27 @@ with st.sidebar:
         st.cache_data.clear()
 
 
-# ── Load data ────────────────────────────────────────────────────────
+# ── Auto-fetch whenever the app opens ────────────────────────────────
+if "auto_fetched" not in st.session_state:
+    st.session_state["auto_fetched"] = True
+    with st.spinner("Fetching latest AQI data from Open-Meteo…"):
+        try:
+            run_collection(past_days=7)
+            st.cache_data.clear()
+        except Exception as e:
+            st.warning(f"Auto-fetch failed: {e}")
+
+
 @st.cache_data(ttl=300)
 def load_data():
-    return storage.load_parquet("processed/daily_dataset.parquet")
+    df = storage.load_parquet("processed/daily_dataset.parquet")
+    if df is None or df.empty:
+        try:
+            run_collection(past_days=7)
+            df = storage.load_parquet("processed/daily_dataset.parquet")
+        except Exception:
+            pass
+    return df
 
 
 daily_df = load_data()
