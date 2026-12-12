@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "aqi-dashboard",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "streamlit", "run", "app/Home.py", "--server.port", "8501", "--server.headless", "true"],
+      "port": 8501,
+      "env": {"STORAGE_MODE": "local"}
+    }
+  ]
+}

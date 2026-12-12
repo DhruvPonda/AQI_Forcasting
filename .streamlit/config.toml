@@ -1,3 +1,10 @@
 [client]
 toolbarMode = "minimal"
 showSidebarNavigation = false
+
+[theme]
+base = "dark"
+primaryColor = "#338ced"
+backgroundColor = "#0e1117"
+secondaryBackgroundColor = "#1d2025"
+textColor = "#efefef"

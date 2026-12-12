@@ -50,3 +50,12 @@ CITIES: List[Dict[str, Any]] = CONFIG.get("cities", [])
 TIMEZONE: str = CONFIG.get("timezone", "Asia/Kolkata")
 STORAGE_CONFIG: Dict[str, Any] = CONFIG.get("storage", {"mode": "local", "local_dir": "data"})
 APIS_CONFIG: Dict[str, Any] = CONFIG.get("apis", {})
+HISTORY_START: str = str(CONFIG.get("history_start", "2023-01-01"))
+REFRESH_MINUTES: int = int(CONFIG.get("refresh_minutes", 60))
+MODEL_CONFIG: Dict[str, Any] = {
+    "horizons": 7,
+    "test_days": 120,
+    "retrain_days": 7,
+    "interval": 0.8,
+    **(CONFIG.get("model") or {}),
+}

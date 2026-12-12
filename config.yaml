@@ -8,6 +8,18 @@ cities:
 
 timezone: Asia/Kolkata
 
+# First day of history pulled on a full backfill (Open-Meteo CAMS data starts Aug 2022).
+history_start: "2023-01-01"
+
+# The dashboard refreshes data from the APIs when the stored data is older than this.
+refresh_minutes: 60
+
+model:
+  horizons: 7          # forecast days ahead
+  test_days: 120       # most recent days held out for the backtest
+  retrain_days: 7      # retrain automatically when the model is older than this
+  interval: 0.8        # width of the forecast interval (0.8 = 10th..90th percentile)
+
 storage:
   mode: local  # "local" or "supabase"
   local_dir: data
@@ -15,11 +27,29 @@ storage:
 
 apis:
   air_quality_url: "https://air-quality-api.open-meteo.com/v1/air-quality"
+  weather_archive_url: "https://archive-api.open-meteo.com/v1/archive"
+  weather_forecast_url: "https://api.open-meteo.com/v1/forecast"
   hourly_aq_vars:
-    - pm10
+    - us_aqi
     - pm2_5
-    - carbon_monoxide
+    - pm10
     - nitrogen_dioxide
     - sulphur_dioxide
     - ozone
-    - us_aqi
+    - carbon_monoxide
+    - us_aqi_pm2_5
+    - us_aqi_pm10
+    - us_aqi_nitrogen_dioxide
+    - us_aqi_sulphur_dioxide
+    - us_aqi_ozone
+    - us_aqi_carbon_monoxide
+  daily_weather_vars:
+    - temperature_2m_mean
+    - temperature_2m_max
+    - relative_humidity_2m_mean
+    - wind_speed_10m_mean
+    - wind_speed_10m_max
+    - wind_direction_10m_dominant
+    - precipitation_sum
+    - surface_pressure_mean
+    - cloud_cover_mean
